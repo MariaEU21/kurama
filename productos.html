@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Meta Tags para SEO -->
+  <meta name="description" content="Kurama Digital es una empresa líder en diseño gráfico que ofrece productos y servicios personalizados de alta calidad. Descubre cuadernos, stickers, folletos y mucho más para potenciar tu marca." />
+  <meta name="keywords" content="diseño gráfico, cuadernos personalizados, stickers personalizados, folletos personalizados, branding, productos personalizados, servicios digitales" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Maria Eugenia Urriste" />
+  <link rel="canonical" href="https://kurama-digital.vercel.app/index.html" />
+  
+  <!-- Open Graph / Facebook / WhatsApp / Instagram -->
+  <meta property="og:title" content="Kurama Digital - Diseño Gráfico y Productos Personalizados" />
+  <meta property="og:description" content="Descubre cuadernos, stickers y folletos personalizados de alta calidad para potenciar tu marca. ¡Visítanos y conoce nuestros servicios!" />
+  <meta property="og:image" content="https://kurama-digital.vercel.app/images/KuramaFoxOrange.png" />
+  <meta property="og:url" content="https://kurama-digital.vercel.app/index.html" />
+  <meta property="og:type" content="website" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kurama Digital - Diseño Gráfico y Productos Personalizados" />
+  <meta name="twitter:description" content="Descubre cuadernos, stickers y folletos personalizados para potenciar tu marca. ¡Conoce nuestros productos y servicios!" />
+  <meta name="twitter:image" content="https://kurama-digital.vercel.app/images/KuramaFoxOrange.png" />
+  <meta name="twitter:site" content="@tu_usuario_twitter" />
+  <meta name="twitter:creator" content="@tu_usuario_twitter" />
+
+
+
+  <title>Catálogo | Kurama Digital</title>
+  <link rel="icon" href="images/KuramaFoxOrange.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo-circle"><a href="index.html"><img src="images/Logo.png" class="brand-logo" alt="Logo" /></a></div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+        <li><a href="productos.html" class="active-link"><i class="fa-solid fa-box-open"></i> Productos</a></li>
+        <li><a href="servicios.html"><i class="fa-solid fa-laptop"></i> Servicios</a></li>
+        <li><a href="index.html#contacto" class="btn-highlight"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-header section-padding">
+      <div class="container">
+          <h1 class="title">Nuestros Productos</h1>
+          <p class="text-center-readable">Calidad y diseño en cada detalle.</p>
+      </div>
+  </section>
+
+  <section class="filter-section container">
+      <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Buscar (ej: agenda, stickers)...">
+      </div>
+      <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="papeleria">Papelería</button>
+          <button class="filter-btn" data-filter="eventos">Eventos</button>
+          <button class="filter-btn" data-filter="stickers">Stickers</button>
+          <button class="filter-btn" data-filter="publicidad">Publicidad</button>
+      </div>
+  </section>
+
+  <section class="container section-padding">
+      <div class="card-grid" id="productGrid"></div>
+
+      <div id="no-results" style="display:none; text-align:center; margin-top:2rem;">
+          <h3 style="color:var(--naranja);">No se encontraron productos.</h3>
+      </div>
+  </section>
+
+  <footer><div class="container"><p>© 2025 Kurama Digital.</p></div></footer>
+  <a href="https://wa.me/5493435023709" class="whatsapp-float" target="_blank"><img src="images/whatsapp.png" alt="WhatsApp"></a>
+  <button id="theme-toggle" class="theme-btn-float"><i class="fa-solid fa-sun"></i></button>
+
+  <script src="js/db.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- 1. CARGA DE PRODUCTOS DESDE DB.JS ---
+        const grid = document.getElementById('productGrid');
+        
+        // Función para renderizar
+        function renderProductos() {
+            grid.innerHTML = '';
+            // productosDB viene del archivo js/db.js
+            productosDB.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'card product-item';
+                card.setAttribute('data-category', prod.categoria);
+                // Concatenamos nombre y categoria para la búsqueda
+                card.setAttribute('data-name', prod.nombre.toLowerCase() + " " + prod.categoria);
+
+                card.innerHTML = `
+                    <div class="card-image-link">
+                        <img src="${prod.imagen}" alt="${prod.nombre}">
+                    </div>
+                    <div class="card-content">
+                        <h3>${prod.nombre}</h3>
+                        <a href="https://wa.me/5493435023709?text=${encodeURIComponent(prod.mensaje)}" class="whatsapp-button" target="_blank">Consultar</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Ejecutar carga inicial
+        renderProductos();
+
+        // --- 2. LÓGICA DE FILTROS Y MENÚ (IGUAL QUE ANTES) ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('no-results');
+        
+        // Seleccionamos los items recién creados
+        const products = document.querySelectorAll('.product-item');
+
+        function filterProducts() {
+            const searchValue = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            let visibleCount = 0;
+
+            products.forEach(product => {
+                const categoryMatch = (activeCategory === 'todos') || (product.getAttribute('data-category') === activeCategory);
+                const searchMatch = product.getAttribute('data-name').includes(searchValue);
+                
+                if (categoryMatch && searchMatch) { product.style.display = 'flex'; visibleCount++; } else { product.style.display = 'none'; }
+            });
+            noResults.style.display = (visibleCount === 0) ? 'block' : 'none';
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); filterProducts();
+            });
+        });
+        searchInput.addEventListener('input', filterProducts);
+
+        // Menú y Tema
+        const hamburger = document.getElementById('hamburger'); const navMenu = document.getElementById('nav-menu');
+        const themeBtn = document.getElementById('theme-toggle'); const themeIcon = themeBtn.querySelector('i');
+        const body = document.body;
+        if(hamburger){ hamburger.addEventListener('click', ()=>{ hamburger.classList.toggle('open'); navMenu.classList.toggle('active'); }); }
+        if(themeBtn){ themeBtn.addEventListener('click', ()=>{ body.classList.toggle('light-mode'); themeIcon.classList.toggle('fa-sun'); themeIcon.classList.toggle('fa-moon'); }); }
+    });
+  </script>
+</body>
+</html>
